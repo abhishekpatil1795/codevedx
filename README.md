@@ -5,8 +5,8 @@ This repository contains my Python programming internship work for CodeVedX. Eac
 ## Projects
 
 1. [Student Management System](project-1-student-management/) - a console application with CRUD operations and JSON persistence.
-
-Projects 2 and 3 will be added as they are completed.
+2. [Password Generator & Strength Checker](project-2-password-tool/) - customizable password generation and strength feedback.
+3. [File Handling & Data Processing](project-3-file-processing/) - CSV validation, filtering, sorting, summarization, and export.
 
 ## Running a project
 
