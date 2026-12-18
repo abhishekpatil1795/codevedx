@@ -26,7 +26,7 @@ class StrengthResult:
 
 def generate_password(length: int, groups: list[str] | None = None) -> str:
     """Generate a password containing at least one character from every selected group."""
-    selected = groups or list(CHARACTER_GROUPS)
+    selected = list(CHARACTER_GROUPS) if groups is None else groups
     if length < 1:
         raise ValueError("Password length must be at least 1.")
     if not selected or any(group not in CHARACTER_GROUPS for group in selected):
@@ -117,4 +117,3 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-
