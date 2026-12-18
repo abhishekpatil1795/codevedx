@@ -24,7 +24,9 @@ def read_records(input_path: str | Path) -> list[dict[str, str | float]]:
                 raise DataProcessingError(f"Missing required columns: {', '.join(sorted(missing))}")
             records: list[dict[str, str | float]] = []
             for line_number, row in enumerate(reader, start=2):
-                if not row.get("student_id") or not row.get("name"):
+                student_id = (row.get("student_id") or "").strip()
+                name = (row.get("name") or "").strip()
+                if not student_id or not name:
                     raise DataProcessingError(f"Line {line_number}: student_id and name are required.")
                 try:
                     marks = float(row["marks"] or "")
@@ -32,7 +34,7 @@ def read_records(input_path: str | Path) -> list[dict[str, str | float]]:
                     raise DataProcessingError(f"Line {line_number}: marks must be numeric.") from error
                 if not 0 <= marks <= 100:
                     raise DataProcessingError(f"Line {line_number}: marks must be between 0 and 100.")
-                records.append({"student_id": row["student_id"].strip(), "name": row["name"].strip(), "marks": marks})
+                records.append({"student_id": student_id, "name": name, "marks": marks})
             return records
     except FileNotFoundError as error:
         raise DataProcessingError(f"Input file not found: {path}") from error
@@ -104,4 +106,3 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-
